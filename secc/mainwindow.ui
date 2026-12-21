@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>956</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>SECC — журнал событий безопасности</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout" stretch="0,5,3,0">
+      <item>
+       <widget class="QLineEdit" name="searchEdit">
+        <property name="minimumSize">
+         <size>
+          <width>250</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>142</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>Имя контейнера</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="suspiciousButton">
+        <property name="text">
+         <string>Подозрительные события</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="optionsButton">
+        <property name="text">
+         <string>Действия</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="containerFilter">
+        <property name="minimumSize">
+         <size>
+          <width>142</width>
+          <height>0</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>Все контейнеры</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>secc1</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="journalSearchLayout">
+      <item>
+       <widget class="QLineEdit" name="timeSearch">
+        <property name="placeholderText">
+         <string>Время UTC: дата или чч:мм</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="messageSearch">
+        <property name="text">
+         <string/>
+        </property>
+        <property name="placeholderText">
+         <string>Часть сообщения</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="levelFilter">
+        <item>
+         <property name="text">
+          <string>Все уровни</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>INFO</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>LOW</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>MEDIUM</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>HIGH</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>CRITICAL</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableWidget" name="tableWidget">
+      <column>
+       <property name="text">
+        <string>Время (UTC)</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Контейнер</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Сообщение</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Уровень</string>
+       </property>
+      </column>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>956</width>
+     <height>23</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu">
+    <property name="title">
+     <string>Действия</string>
+    </property>
+    <widget class="QMenu" name="menuSort">
+     <property name="title">
+      <string>Сортировка</string>
+     </property>
+     <addaction name="actionNewestFirst"/>
+     <addaction name="actionOldestFirst"/>
+    </widget>
+    <addaction name="actionEditLevel"/>
+    <addaction name="actionDeleteEvent"/>
+    <addaction name="separator"/>
+    <addaction name="menuSort"/>
+    <addaction name="actionContainerStats"/>
+    <addaction name="actionResetFilters"/>
+    <addaction name="separator"/>
+    <addaction name="actionBackupJournal"/>
+    <addaction name="actionChangePassword"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <addaction name="menu"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionEditLevel">
+   <property name="text">
+    <string>Изменить уровень</string>
+   </property>
+  </action>
+  <action name="actionDeleteEvent">
+   <property name="text">
+    <string>Удалить событие</string>
+   </property>
+  </action>
+  <action name="actionNewestFirst">
+   <property name="text">
+    <string>Сначала новые</string>
+   </property>
+  </action>
+  <action name="actionOldestFirst">
+   <property name="text">
+    <string>Сначала старые</string>
+   </property>
+  </action>
+  <action name="actionContainerStats">
+   <property name="text">
+    <string>Статистика по контейнерам</string>
+   </property>
+  </action>
+  <action name="actionResetFilters">
+   <property name="text">
+    <string>Сбросить поиск и фильтры</string>
+   </property>
+  </action>
+  <action name="actionBackupJournal">
+   <property name="text">
+    <string>Создать резервную копию…</string>
+   </property>
+  </action>
+  <action name="actionChangePassword">
+   <property name="text">
+    <string>Сменить пароль</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
