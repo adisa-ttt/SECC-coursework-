@@ -1,5 +1,0 @@
-SETADD myset 10
-SETADD myset -5
-SETADD myset 3
-SETADD myset 20
-SETADD myset 15
